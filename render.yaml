@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: roro-placement-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_FRONTEND_URL
+        value: https://roro1029.netlify.app
+      - key: APP_CORS_ALLOWED_ORIGINS
+        value: https://roro1029.netlify.app
+      - key: APP_COOKIE_SECURE
+        value: "true"
+      - key: APP_COOKIE_SAME_SITE
+        value: None
+      - key: APP_SEED_ENABLED
+        value: "true"
+      - key: APP_SEED_DEFAULT_USERS
+        value: "false"
+      - key: APP_EXPOSE_DEV_TOKENS
+        value: "false"
+      # Supabase Session Pooler (IPv4): jdbc:postgresql://aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      # Upstash Redis (TLS enabled)
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        value: "6379"
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: REDIS_SSL_ENABLED
+        value: "true"
+      - key: REDIS_HEALTH_ENABLED
+        value: "false"
